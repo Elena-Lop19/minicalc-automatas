@@ -58,7 +58,6 @@ class Lexer:
         while self.pos < len(self.source):
             ch = self.current_char()
 
-            # Ignorar espacios en blanco, tabulaciones y saltos de línea
             if ch in (" ", "\t", "\r", "\n"):
                 self.advance()
                 continue
@@ -66,7 +65,6 @@ class Lexer:
             start_line = self.line
             start_col = self.col
 
-            # Estado qPAL: secuencia de letras (palabra reservada 'print' o ID de 1 letra)
             if "a" <= ch <= "z":
                 lexeme = ""
                 while self.current_char() is not None and ("a" <= self.current_char() <= "z" or "A" <= self.current_char() <= "Z"):
@@ -84,7 +82,6 @@ class Lexer:
                     )
                 continue
 
-            # Estado qNUM: secuencia de dígitos [0-9]+
             if "0" <= ch <= "9":
                 lexeme = ""
                 while self.current_char() is not None and "0" <= self.current_char() <= "9":
@@ -92,13 +89,11 @@ class Lexer:
                 self.tokens.append(Token("NUM", lexeme, start_line, start_col))
                 continue
 
-            # Operadores y delimitadores de un solo carácter
             if ch in single_chars:
                 self.advance()
                 self.tokens.append(Token(single_chars[ch], ch, start_line, start_col))
                 continue
 
-            # Cualquier otro carácter produce error léxico
             raise CompilerError(start_line, start_col, f"caracter no permitido '{ch}'")
 
         return self.tokens
@@ -139,16 +134,13 @@ class Parser:
             tok = self.current_token()
             raise CompilerError(tok.line, tok.col, f"token inesperado '{tok.lexeme}'")
 
-    # programa -> lista_sentencias
     def programa(self):
         self.lista_sentencias()
 
-    # lista_sentencias -> sentencia lista_sentencias | epsilon
     def lista_sentencias(self):
         while self.current_token() is not None:
             self.sentencia()
 
-    # sentencia -> ID OP_ASSIGN expresion PUNCT_SEMI | KW_PRINT expresion PUNCT_SEMI
     def sentencia(self):
         tok = self.current_token()
         if tok.type == "ID":
@@ -167,29 +159,24 @@ class Parser:
                 f"inicio de sentencia no válido '{tok.lexeme}' (se esperaba un identificador o 'print')"
             )
 
-    # expresion -> termino expresion_prima
     def expresion(self):
         self.termino()
         self.expresion_prima()
 
-    # expresion_prima -> OP_ADD termino expresion_prima | OP_SUB termino expresion_prima | epsilon
     def expresion_prima(self):
         while self.current_token() is not None and self.current_token().type in ("OP_ADD", "OP_SUB"):
             self.consume()
             self.termino()
 
-    # termino -> factor termino_prima
     def termino(self):
         self.factor()
         self.termino_prima()
 
-    # termino_prima -> OP_MUL factor termino_prima | OP_DIV factor termino_prima | epsilon
     def termino_prima(self):
         while self.current_token() is not None and self.current_token().type in ("OP_MUL", "OP_DIV"):
             self.consume()
             self.factor()
 
-    # factor -> PUNCT_LPAREN expresion PUNCT_RPAREN | ID | NUM
     def factor(self):
         tok = self.current_token()
         if tok is None:
