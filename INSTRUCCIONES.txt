@@ -1,0 +1,79 @@
+================================================================================
+GUÍA DE INSTALACIÓN Y USO - COMPILADOR MINIMALISTA MINI-CALC
+Teoría de Autómatas - Facultad de Ingeniería (UNIDA)
+================================================================================
+
+1. REQUISITOS DEL SISTEMA Y VERSIÓN DE PYTHON
+--------------------------------------------------------------------------------
+- Lenguaje: Python 3 (se recomienda Python 3.10, 3.11, 3.12 o 3.13; funciona con
+  cualquier versión de Python 3.8 o superior).
+- Librerías externas: NINGUNA. El compilador utiliza únicamente la biblioteca
+  estándar de Python (módulo 'sys'), cumpliendo con las reglas del trabajo.
+- Editor recomendado: Visual Studio Code (VS Code).
+
+
+2. CÓMO DESCARGAR E INSTALAR PYTHON (EN WINDOWS)
+--------------------------------------------------------------------------------
+Paso 1: Ingresar al sitio oficial: https://www.python.org/downloads/
+Paso 2: Hacer clic en el botón amarillo "Download Python 3.x.x".
+Paso 3: Ejecutar el instalador descargado (.exe).
+Paso 4 (MUY IMPORTANTE): En la primera pantalla del instalador, marcar la
+        casilla inferior que dice:
+        [x] Add python.exe to PATH
+        (Si no se marca esta opción, la terminal no reconocerá el comando 'python').
+Paso 5: Hacer clic en "Install Now" y esperar a que finalice.
+Paso 6: Verificar la instalación abriendo PowerShell o CMD y escribiendo:
+        python --version
+        (Debe mostrar algo como: Python 3.12.x).
+
+
+3. CÓMO CONFIGURAR Y ABRIR EL PROYECTO EN VISUAL STUDIO CODE (VS CODE)
+--------------------------------------------------------------------------------
+Paso 1: Descargar VS Code desde https://code.visualstudio.com/ e instalarlo.
+Paso 2: Abrir VS Code, ir al ícono de Extensiones en la barra lateral izquierda
+        (o presionar Ctrl + Shift + X), buscar "Python" (de Microsoft) e
+        instalarla.
+Paso 3: Descomprimir esta carpeta en el Escritorio o en Documentos.
+Paso 4: En VS Code, ir a "Archivo" (File) -> "Abrir carpeta..." (Open Folder...)
+        y seleccionar la carpeta del proyecto (MiniCalc_Proyecto).
+Paso 5: Abrir la terminal integrada de VS Code presionando:
+        Ctrl + Ñ   (o desde el menú superior: Terminal -> Nueva terminal).
+
+
+4. CÓMO EJECUTAR EL COMPILADOR MINI-CALC
+--------------------------------------------------------------------------------
+En la terminal de VS Code (asegurándose de estar dentro de la carpeta del
+proyecto), ejecutar el programa pasando como argumento el archivo .calc que
+se desea analizar:
+
+  * Ejecutar el ejemplo válido incluido:
+    python mini_calc.py ejemplo.calc
+
+  * Ejecutar el archivo de prueba con error léxico:
+    python mini_calc.py prueba_error.calc
+
+(Nota: Si en tu computadora el comando 'python' no funciona, prueba con
+'py mini_calc.py ejemplo.calc' o 'python3 mini_calc.py ejemplo.calc').
+
+
+5. CÓMO CREAR NUEVAS PRUEBAS PARA LOS INTEGRANTES / DOCENTE
+--------------------------------------------------------------------------------
+1. En VS Code, crear un nuevo archivo dentro de esta misma carpeta con extensión
+   .calc (por ejemplo: test_grupo.calc).
+2. Escribir instrucciones válidas de Mini-Calc, por ejemplo:
+   a = 20 / 4 + 3;
+   b = (a * 2) - 1;
+   print b;
+3. Guardar el archivo (Ctrl + S) y ejecutar en la terminal:
+   python mini_calc.py test_grupo.calc
+
+
+6. REGLAS DEL LENGUAJE MINI-CALC (RECORDATORIO)
+--------------------------------------------------------------------------------
+- Variables (ID): una sola letra minúscula de la 'a' a la 'z' (ej: x, y, a).
+  No se permiten nombres largos como 'total' o mayúsculas.
+- Números (NUM): enteros positivos (ej: 0, 10, 250).
+- Palabra reservada: print
+- Operadores permitidos: =  +  -  *  /
+- Delimitadores: (  )  ;  (toda instrucción debe terminar en punto y coma ';').
+================================================================================
