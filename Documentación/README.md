@@ -1,0 +1,208 @@
+# Mini-Calc – Compilador Minimalista
+
+## 1. Información académica
+
+- **Universidad:** Universidad de la Integración de las Américas (UNIDA).
+- **Facultad:** Ingeniería.
+- **Carrera:** Ingeniería en Informática.
+- **Asignatura:** Teoría de Autómatas.
+- **Docente:** Sebastián Fernández.
+- **Año:** 2026.
+
+## 2. Descripción del proyecto
+
+Mini-Calc es un compilador minimalista desarrollado en Python
+para el reconocimiento de instrucciones de asignación,
+expresiones aritméticas e instrucciones de impresión.
+
+El proyecto implementa dos etapas fundamentales de un compilador:
+
+- Analizador léxico (Lexer).
+- Analizador sintáctico (Parser).
+
+## 3. Objetivo
+
+Diseñar e implementar un analizador léxico y un analizador
+sintáctico aplicando los conceptos de autómatas finitos
+deterministas (AFD), expresiones regulares y gramáticas
+libres de contexto (GLC).
+
+## 4. Características de Mini-Calc
+
+| Elemento | Descripción |
+|---|---|
+| Identificadores | Una letra minúscula de a a z |
+| Números | Secuencias de dígitos del 0 al 9 |
+| Palabra reservada | print |
+| Asignación | = |
+| Operadores aritméticos | +, -, *, / |
+| Delimitadores | (, ), ; |
+| Archivos de entrada | Extensión .calc |
+
+El analizador sintáctico utiliza descenso recursivo y
+respeta la precedencia de los operadores aritméticos.
+
+Cada instrucción debe finalizar con punto y coma.
+
+El alcance actual comprende el análisis léxico y sintáctico,
+sin ejecución de las operaciones aritméticas.
+
+## 5. Requisitos del sistema
+
+- Python 3.8 o superior.
+- Git para clonar el repositorio.
+- Visual Studio Code (opcional).
+
+El proyecto no requiere bibliotecas externas ni
+generadores automáticos de analizadores.
+
+## 6. Instalación
+
+### 6.1. Verificar Python
+
+```bash
+python --version
+```
+
+### 6.2. Clonar el repositorio
+
+```bash
+git clone https://github.com/Elena-Lop19/minicalc-automatas.git
+cd minicalc-automatas
+```
+
+No es necesario instalar dependencias adicionales.
+
+## 7. Estructura del proyecto
+
+```text
+minicalc-automatas/
+├── Documentación/
+│   └── README.md
+├── mini_calc.py
+├── ejemplo.calc
+├── prueba_elena.calc.m
+├── prueba_error.calc
+└── INSTRUCCIONES.txt
+```
+
+## 8. Ejecución
+
+Desde la carpeta raíz del proyecto, ejecutar:
+
+```bash
+python mini_calc.py ejemplo.calc
+```
+
+El programa mostrará los tokens reconocidos, indicando:
+
+- Tipo de token.
+- Lexema.
+- Número de línea.
+- Número de columna.
+
+Posteriormente realizará el análisis sintáctico.
+
+Si el archivo es válido, mostrará:
+
+```text
+El análisis sintáctico finalizó exitosamente sin errores.
+```
+
+## 9. Casos de prueba
+
+### 9.1. Programa válido
+
+Archivo: `ejemplo.calc`
+
+```text
+x = 10 + 5 * 2;
+y = (x - 4) / 2;
+print y;
+```
+
+Ejecutar:
+
+```bash
+python mini_calc.py ejemplo.calc
+```
+
+Resultado esperado: análisis léxico y sintáctico exitosos.
+
+### 9.2. Error léxico
+
+Archivo: `prueba_error.calc`
+
+```text
+x = 5 + @;
+```
+
+Ejecutar:
+
+```bash
+python mini_calc.py prueba_error.calc
+```
+
+Resultado esperado: detección del carácter inválido.
+
+### 9.3. Error sintáctico
+
+Crear un archivo llamado `prueba_sintactica.calc`:
+
+```text
+x = (5 + 2;
+```
+
+Ejecutar:
+
+```bash
+python mini_calc.py prueba_sintactica.calc
+```
+
+Resultado esperado: error sintáctico por falta del
+paréntesis de cierre.
+
+### 9.4. Pruebas adicionales propuestas
+
+| Entrada | Resultado esperado |
+|---|---|
+| `x = 8 + 2;` | Válido |
+| `print (x * 3);` | Válido |
+| `ab = 3;` | Error léxico |
+| `x = 5 + @;` | Error léxico |
+| `x = (5 + 2;` | Error sintáctico |
+| `x = 5 + 2` | Error sintáctico |
+
+## 10. Documentación técnica
+
+La documentación del proyecto contempla:
+
+- Modelado del autómata finito determinista.
+- Tabla de transiciones.
+- Expresiones regulares.
+- Gramática libre de contexto.
+- Eliminación de recursividad izquierda.
+- Árboles de derivación.
+- Implementación del Lexer y Parser.
+- Manejo de errores y casos de prueba.
+
+El informe técnico y el video demostrativo se encuentran
+pendientes de incorporación al repositorio.
+
+## 11. Integrantes
+
+- María Elena Lopez Ozorio.
+- Mauricio Francisco Villalba Ocampo.
+- Tiago Benjamín Solís Leguizamón.
+- Catalina Ullon Colina.
+- Germán Matías Alejandro Cardozo Baldovino.
+- Sonia Medina.
+
+## 12. Referencias bibliográficas
+
+- Aho, Lam, Sethi y Ullman (2008). Compiladores:
+  Principios, técnicas y herramientas.
+- Cooper y Torczon (2011). Engineering a Compiler.
+- Hopcroft, Motwani y Ullman (2007). Introducción a la
+  teoría de autómatas, lenguajes y computación.
+- Wirth (1996). Compiler Construction.
