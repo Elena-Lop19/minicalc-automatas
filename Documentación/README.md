@@ -98,7 +98,8 @@ minicalc-automatas/
 │   ├── parentesis_anidados.calc
 │   ├── test_minicalc.py
 │   ├── test_afd.py
-│   └── test_tiago.calc
+│   ├── test_tiago.calc
+│   └── prueba_Mauricio_Villalba.calc
 ├── afd.py
 ├── mini_calc.py
 └── INSTRUCCIONES.txt
@@ -246,6 +247,14 @@ Las pruebas verifican:
 ```bash
 python mini_calc.py pruebas/test_tiago.calc
 ```
+
+### 9.7. Prueba aportada por Mauricio
+
+```bash
+python mini_calc.py pruebas/prueba_Mauricio_Villalba.calc
+```
+
+Resultado esperado: análisis léxico y sintáctico sin errores.
 
 ## 10. Documentación técnica
 

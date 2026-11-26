@@ -119,6 +119,12 @@ No requiere instalar bibliotecas externas.
 
     python mini_calc.py pruebas/test_tiago.calc
 
+5.11. Ejecución de la prueba de Mauricio:
+
+    python mini_calc.py pruebas/prueba_Mauricio_Villalba.calc
+
+Resultado esperado: análisis exitoso sin errores.
+
 6. CREACIÓN DE NUEVOS CASOS DE PRUEBA
 --------------------------------------------------------------------------------
 Paso 1: Crear un archivo dentro de la carpeta pruebas con extensión .calc.
