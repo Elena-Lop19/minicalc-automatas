@@ -125,6 +125,12 @@ No requiere instalar bibliotecas externas.
 
 Resultado esperado: análisis exitoso sin errores.
 
+5.12. Ejecución de la prueba de Germán:
+
+    python mini_calc.py pruebas/test_german.calc
+
+Resultado esperado: análisis exitoso sin errores.
+
 6. CREACIÓN DE NUEVOS CASOS DE PRUEBA
 --------------------------------------------------------------------------------
 Paso 1: Crear un archivo dentro de la carpeta pruebas con extensión .calc.

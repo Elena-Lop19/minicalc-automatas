@@ -99,6 +99,7 @@ minicalc-automatas/
 │   ├── test_minicalc.py
 │   ├── test_afd.py
 │   ├── test_tiago.calc
+│   ├── test_german.calc
 │   └── prueba_Mauricio_Villalba.calc
 ├── afd.py
 ├── mini_calc.py
@@ -252,6 +253,14 @@ python mini_calc.py pruebas/test_tiago.calc
 
 ```bash
 python mini_calc.py pruebas/prueba_Mauricio_Villalba.calc
+```
+
+Resultado esperado: análisis léxico y sintáctico sin errores.
+
+### 9.8. Prueba aportada por Germán
+
+```bash
+python mini_calc.py pruebas/test_german.calc
 ```
 
 Resultado esperado: análisis léxico y sintáctico sin errores.

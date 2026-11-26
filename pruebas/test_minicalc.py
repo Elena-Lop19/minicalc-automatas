@@ -92,6 +92,10 @@ class TestMiniCalc(unittest.TestCase):
     def test_mauricio(self):
         self.verificar_valido("prueba_Mauricio_Villalba.calc")
 
+    # Verificar el programa aportado por Germán
+    def test_german(self):
+        self.verificar_valido("test_german.calc")
+
 
 # Ejecuta todas las pruebas
 if __name__ == "__main__":
