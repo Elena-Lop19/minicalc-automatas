@@ -79,10 +79,15 @@ No es necesario instalar dependencias adicionales.
 minicalc-automatas/
 ├── Documentación/
 │   └── README.md
+├── pruebas/
+│   ├── ejemplo.calc
+│   ├── prueba_elena.calc
+│   ├── prueba_error.calc
+│   ├── error_parentesis.calc
+│   ├── error_punto_coma.calc
+│   ├── error_identificador.calc
+│   └── parentesis_anidados.calc
 ├── mini_calc.py
-├── ejemplo.calc
-├── prueba_elena.calc.m
-├── prueba_error.calc
 └── INSTRUCCIONES.txt
 ```
 
@@ -91,7 +96,12 @@ minicalc-automatas/
 Desde la carpeta raíz del proyecto, ejecutar:
 
 ```bash
-python mini_calc.py ejemplo.calc
+python mini_calc.py pruebas/ejemplo.calc
+python mini_calc.py pruebas/prueba_error.calc
+python mini_calc.py pruebas/error_parentesis.calc
+python mini_calc.py pruebas/error_punto_coma.calc
+python mini_calc.py pruebas/error_identificador.calc
+python mini_calc.py pruebas/parentesis_anidados.calc
 ```
 
 El programa mostrará los tokens reconocidos, indicando:
@@ -124,7 +134,12 @@ print y;
 Ejecutar:
 
 ```bash
-python mini_calc.py ejemplo.calc
+python mini_calc.py pruebas/ejemplo.calc
+python mini_calc.py pruebas/prueba_error.calc
+python mini_calc.py pruebas/error_parentesis.calc
+python mini_calc.py pruebas/error_punto_coma.calc
+python mini_calc.py pruebas/error_identificador.calc
+python mini_calc.py pruebas/parentesis_anidados.calc
 ```
 
 Resultado esperado: análisis léxico y sintáctico exitosos.
