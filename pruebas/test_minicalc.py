@@ -84,6 +84,10 @@ class TestMiniCalc(unittest.TestCase):
             "error_identificador.calc", "identificador"
         )
 
+    # Verificar el programa aportado por Tiago
+    def test_tiago(self):
+        self.verificar_valido("test_tiago.calc")
+
 
 # Ejecuta todas las pruebas
 if __name__ == "__main__":

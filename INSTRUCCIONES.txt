@@ -115,6 +115,10 @@ Resultado esperado: 18 pruebas exitosas (OK).
 
 No requiere instalar bibliotecas externas.
 
+5.10. Ejecución de la prueba de Tiago:
+
+    python mini_calc.py pruebas/test_tiago.calc
+
 6. CREACIÓN DE NUEVOS CASOS DE PRUEBA
 --------------------------------------------------------------------------------
 Paso 1: Crear un archivo dentro de la carpeta pruebas con extensión .calc.

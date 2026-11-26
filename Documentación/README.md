@@ -97,7 +97,8 @@ minicalc-automatas/
 │   ├── error_mayuscula.calc
 │   ├── parentesis_anidados.calc
 │   ├── test_minicalc.py
-│   └── test_afd.py
+│   ├── test_afd.py
+│   └── test_tiago.calc
 ├── afd.py
 ├── mini_calc.py
 └── INSTRUCCIONES.txt
@@ -239,6 +240,12 @@ Las pruebas verifican:
 - Estados de aceptación.
 - Comportamiento del estado sumidero.
 - Función de transición total del AFD.
+
+### 9.6. Prueba aportada por Tiago
+
+```bash
+python mini_calc.py pruebas/test_tiago.calc
+```
 
 ## 10. Documentación técnica
 
