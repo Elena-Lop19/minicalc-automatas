@@ -96,6 +96,9 @@ class Lexer:
 
             raise CompilerError(start_line, start_col, f"caracter no permitido '{ch}'")
 
+        # Registrar la posición real del fin del archivo
+        self.tokens.append(Token("EOF", "", self.line, self.col))
+        
         return self.tokens
 
 
@@ -111,34 +114,44 @@ class Parser:
 
     def consume(self, expected_type=None):
         token = self.current_token()
-        if token is None:
-            last_line = self.tokens[-1].line if self.tokens else 1
-            last_col = (self.tokens[-1].col + len(self.tokens[-1].lexeme)) if self.tokens else 1
+
+        # Detectar el fin del archivo
+        if token.type == "EOF":
             raise CompilerError(
-                last_line,
-                last_col,
-                f"fin inesperado de archivo; se esperaba {expected_type}" if expected_type else "fin inesperado de archivo"
+                token.line,
+                token.col,
+                f"fin inesperado de archivo; se esperaba {expected_type}"
             )
+
+        # Verificar el tipo de token esperado
         if expected_type and token.type != expected_type:
             raise CompilerError(
                 token.line,
                 token.col,
                 f"se esperaba {expected_type}, pero se encontró '{token.lexeme}'"
             )
+
         self.pos += 1
         return token
 
     def parse(self):
         self.programa()
-        if self.current_token() is not None:
-            tok = self.current_token()
-            raise CompilerError(tok.line, tok.col, f"token inesperado '{tok.lexeme}'")
 
+        # Verificar que se procesó todo el programa
+        if self.current_token().type != "EOF":
+            tok = self.current_token()
+            raise CompilerError(
+                tok.line,
+                tok.col,
+                f"token inesperado '{tok.lexeme}'"
+            )
+        
     def programa(self):
         self.lista_sentencias()
 
     def lista_sentencias(self):
-        while self.current_token() is not None:
+        # Procesar sentencias hasta llegar al fin del archivo
+        while self.current_token().type != "EOF":
             self.sentencia()
 
     def sentencia(self):
@@ -179,11 +192,13 @@ class Parser:
 
     def factor(self):
         tok = self.current_token()
-        if tok is None:
-            last_line = self.tokens[-1].line if self.tokens else 1
-            last_col = (self.tokens[-1].col + len(self.tokens[-1].lexeme)) if self.tokens else 1
-            raise CompilerError(last_line, last_col, "se esperaba una expresión, pero terminó el archivo")
-
+        if tok.type == "EOF":
+            raise CompilerError(
+                tok.line,
+                tok.col,
+                "se esperaba una expresión, pero terminó el archivo"
+            )
+        
         if tok.type == "PUNCT_LPAREN":
             self.consume("PUNCT_LPAREN")
             self.expresion()
@@ -222,8 +237,10 @@ def main():
         print("=== INICIO DE ANÁLISIS LÉXICO ===")
         lexer = Lexer(source_code)
         tokens = lexer.tokenize()
+        # Mostrar únicamente los tokens del lenguaje
         for token in tokens:
-            print(token)
+            if token.type != "EOF":
+                print(token)
 
         print("\n=== INICIO DE ANÁLISIS SINTÁCTICO ===")
         parser = Parser(tokens)

@@ -63,6 +63,13 @@ class TestMiniCalc(unittest.TestCase):
         self.verificar_error(
             "error_punto_coma.calc", "PUNCT_SEMI"
         )
+    
+    # Verifica la posición exacta del fin del archivo
+    def test_posicion_eof(self):
+        self.verificar_error(
+            "error_punto_coma.calc",
+            "Línea 2, Columna 1"
+        )
 
     # Prueba de identificador inválido
     def test_error_identificador(self):

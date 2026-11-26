@@ -199,13 +199,18 @@ Desde la raíz del proyecto, ejecutar:
 python pruebas/test_minicalc.py
 ```
 
-La suite verifica siete casos:
+La suite verifica ocho casos:
 
 - Tres programas válidos.
 - Dos errores léxicos.
 - Dos errores sintácticos.
+- Una verificación de la posición exacta del fin de archivo (EOF).
 
-Resultado esperado: 7 pruebas exitosas (OK).
+El token interno EOF permite identificar correctamente la línea
+y columna donde termina el archivo, incluso cuando contiene
+espacios o saltos de línea finales.
+
+Resultado esperado: 8 pruebas exitosas (OK).
 
 ## 10. Documentación técnica
 
