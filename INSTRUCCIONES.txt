@@ -99,7 +99,7 @@ Pruebas de integración del Lexer y Parser:
 
     python pruebas/test_minicalc.py
 
-Resultado esperado: 9 pruebas exitosas.
+Resultado esperado: 12 pruebas exitosas.
 
 Pruebas unitarias del AFD:
 
@@ -111,7 +111,7 @@ Ejecución de todas las pruebas:
 
     python -m unittest discover -s pruebas -v
 
-Resultado esperado: 18 pruebas exitosas (OK).
+Resultado esperado: 21 pruebas exitosas (OK).
 
 No requiere instalar bibliotecas externas.
 

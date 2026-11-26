@@ -112,11 +112,16 @@ Desde la carpeta raíz del proyecto, ejecutar:
 
 ```bash
 python mini_calc.py pruebas/ejemplo.calc
+python mini_calc.py pruebas/prueba_elena.calc
+python mini_calc.py pruebas/test_tiago.calc
+python mini_calc.py pruebas/prueba_Mauricio_Villalba.calc
+python mini_calc.py pruebas/test_german.calc
+python mini_calc.py pruebas/parentesis_anidados.calc
 python mini_calc.py pruebas/prueba_error.calc
 python mini_calc.py pruebas/error_parentesis.calc
 python mini_calc.py pruebas/error_punto_coma.calc
 python mini_calc.py pruebas/error_identificador.calc
-python mini_calc.py pruebas/parentesis_anidados.calc
+python mini_calc.py pruebas/error_mayuscula.calc
 ```
 
 El programa mostrará los tokens reconocidos, indicando:
@@ -150,11 +155,6 @@ Ejecutar:
 
 ```bash
 python mini_calc.py pruebas/ejemplo.calc
-python mini_calc.py pruebas/prueba_error.calc
-python mini_calc.py pruebas/error_parentesis.calc
-python mini_calc.py pruebas/error_punto_coma.calc
-python mini_calc.py pruebas/error_identificador.calc
-python mini_calc.py pruebas/parentesis_anidados.calc
 ```
 
 Resultado esperado: análisis léxico y sintáctico exitosos.
@@ -170,14 +170,14 @@ x = 5 + @;
 Ejecutar:
 
 ```bash
-python mini_calc.py prueba_error.calc
+python mini_calc.py pruebas/prueba_error.calc
 ```
 
 Resultado esperado: detección del carácter inválido.
 
 ### 9.3. Error sintáctico
 
-Crear un archivo llamado `prueba_sintactica.calc`:
+Archivo: `error_parentesis.calc`
 
 ```text
 x = (5 + 2;
@@ -186,7 +186,7 @@ x = (5 + 2;
 Ejecutar:
 
 ```bash
-python mini_calc.py prueba_sintactica.calc
+python mini_calc.py pruebas/error_parentesis.calc
 ```
 
 Resultado esperado: error sintáctico por falta del
@@ -202,6 +202,10 @@ paréntesis de cierre.
 | `x = 5 + @;` | Error léxico |
 | `x = (5 + 2;` | Error sintáctico |
 | `x = 5 + 2` | Error sintáctico |
+| `aB = 5;` | Error léxico en línea 1, columna 2 |
+| `x = (10 + (5 * 2)) / 2;` | Válido |
+| `printa x;` | Error léxico |
+| `p = 5;` | Válido |
 
 ### 9.5. Pruebas automatizadas
 
@@ -214,7 +218,7 @@ biblioteca estándar de Python.
 python pruebas/test_minicalc.py
 ```
 
-Resultado esperado: 9 pruebas exitosas.
+Resultado esperado: 12 pruebas exitosas.
 
 **Pruebas unitarias del AFD:**
 
@@ -230,7 +234,7 @@ Resultado esperado: 9 pruebas exitosas.
 python -m unittest discover -s pruebas -v
 ```
 
-Resultado esperado: 18 pruebas exitosas (OK).
+Resultado esperado: 21 pruebas exitosas (OK).
 
 Las pruebas verifican:
 
