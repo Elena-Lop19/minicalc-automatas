@@ -86,6 +86,7 @@ minicalc-automatas/
 │   ├── error_parentesis.calc
 │   ├── error_punto_coma.calc
 │   ├── error_identificador.calc
+│   ├── error_mayuscula.calc
 │   └── parentesis_anidados.calc
 ├── mini_calc.py
 └── INSTRUCCIONES.txt
@@ -199,18 +200,17 @@ Desde la raíz del proyecto, ejecutar:
 python pruebas/test_minicalc.py
 ```
 
-La suite verifica ocho casos:
+La suite verifica nueve casos:
 
 - Tres programas válidos.
-- Dos errores léxicos.
+- Tres errores léxicos.
 - Dos errores sintácticos.
-- Una verificación de la posición exacta del fin de archivo (EOF).
+- Una verificación de la posición exacta del EOF.
 
-El token interno EOF permite identificar correctamente la línea
-y columna donde termina el archivo, incluso cuando contiene
-espacios o saltos de línea finales.
+El Lexer identifica la posición exacta de las letras
+mayúsculas no permitidas dentro de los identificadores.
 
-Resultado esperado: 8 pruebas exitosas (OK).
+Resultado esperado: 9 pruebas exitosas (OK).
 
 ## 10. Documentación técnica
 

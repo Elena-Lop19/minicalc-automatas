@@ -9,6 +9,13 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 class TestMiniCalc(unittest.TestCase):
 
+    # Verifica la posición exacta de una mayúscula inválida
+    def test_error_mayuscula(self):
+        self.verificar_error(
+            "error_mayuscula.calc",
+            "Línea 1, Columna 2"
+        )
+
     # Ejecuta el compilador con un archivo de prueba
     def ejecutar(self, archivo):
         return subprocess.run(

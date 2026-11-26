@@ -67,7 +67,23 @@ class Lexer:
 
             if "a" <= ch <= "z":
                 lexeme = ""
-                while self.current_char() is not None and ("a" <= self.current_char() <= "z" or "A" <= self.current_char() <= "Z"):
+
+                # Recorrer las letras del identificador
+                while self.current_char() is not None:
+                    current = self.current_char()
+
+                    # Detectar mayúsculas en su posición exacta
+                    if "A" <= current <= "Z":
+                        raise CompilerError(
+                            self.line,
+                            self.col,
+                            f"caracter no permitido '{current}' (letra mayúscula)"
+                        )
+
+                    # Finalizar si el carácter no es una letra minúscula
+                    if not ("a" <= current <= "z"):
+                        break
+
                     lexeme += self.advance()
 
                 if lexeme == "print":

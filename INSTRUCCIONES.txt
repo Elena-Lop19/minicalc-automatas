@@ -87,12 +87,19 @@ Si el comando python no funciona, utilizar py o python3.
 
     python mini_calc.py pruebas/parentesis_anidados.calc
 
-5.8. Ejecución de pruebas automatizadas:
+5.8. Error léxico por letra mayúscula:
+
+    python mini_calc.py pruebas/error_mayuscula.calc
+
+Resultado esperado: error en línea 1, columna 2.
+
+5.9. Ejecución de pruebas automatizadas:
 
     python pruebas/test_minicalc.py
 
-Resultado esperado: 8 pruebas exitosas (OK).
-Incluye la verificación de la posición exacta del EOF.
+Resultado esperado: 9 pruebas exitosas (OK).
+Incluye la verificación de la posición exacta del EOF
+y de las letras mayúsculas no permitidas.
 No requiere instalar bibliotecas externas.
 
 6. CREACIÓN DE NUEVOS CASOS DE PRUEBA
