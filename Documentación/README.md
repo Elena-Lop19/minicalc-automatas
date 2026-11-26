@@ -188,6 +188,25 @@ paréntesis de cierre.
 | `x = (5 + 2;` | Error sintáctico |
 | `x = 5 + 2` | Error sintáctico |
 
+### 9.5. Pruebas automatizadas
+
+El proyecto utiliza unittest, biblioteca estándar de Python,
+para ejecutar pruebas automatizadas de integración.
+
+Desde la raíz del proyecto, ejecutar:
+
+```bash
+python pruebas/test_minicalc.py
+```
+
+La suite verifica siete casos:
+
+- Tres programas válidos.
+- Dos errores léxicos.
+- Dos errores sintácticos.
+
+Resultado esperado: 7 pruebas exitosas (OK).
+
 ## 10. Documentación técnica
 
 La documentación del proyecto contempla:
