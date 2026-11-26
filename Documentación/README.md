@@ -47,6 +47,13 @@ Cada instrucción debe finalizar con punto y coma.
 El alcance actual comprende el análisis léxico y sintáctico,
 sin ejecución de las operaciones aritméticas.
 
+- AFD unificado de 17 estados.
+- Función de transición explícita mediante una tabla.
+- Reconocimiento de tokens mediante estados de aceptación.
+- Estado sumidero para transiciones no permitidas.
+- Pruebas unitarias del AFD.
+- Documentación formal con matriz y diagrama de transiciones.
+
 ## 5. Requisitos del sistema
 
 - Python 3.8 o superior.
@@ -78,7 +85,8 @@ No es necesario instalar dependencias adicionales.
 ```text
 minicalc-automatas/
 ├── Documentación/
-│   └── README.md
+│   ├── README.md
+│   └── AFD.md
 ├── pruebas/
 │   ├── ejemplo.calc
 │   ├── prueba_elena.calc
@@ -87,7 +95,10 @@ minicalc-automatas/
 │   ├── error_punto_coma.calc
 │   ├── error_identificador.calc
 │   ├── error_mayuscula.calc
-│   └── parentesis_anidados.calc
+│   ├── parentesis_anidados.calc
+│   ├── test_minicalc.py
+│   └── test_afd.py
+├── afd.py
 ├── mini_calc.py
 └── INSTRUCCIONES.txt
 ```
@@ -191,26 +202,43 @@ paréntesis de cierre.
 
 ### 9.5. Pruebas automatizadas
 
-El proyecto utiliza unittest, biblioteca estándar de Python,
-para ejecutar pruebas automatizadas de integración.
+El proyecto utiliza unittest, perteneciente a la
+biblioteca estándar de Python.
 
-Desde la raíz del proyecto, ejecutar:
+**Pruebas de integración del Lexer y Parser:**
 
 ```bash
 python pruebas/test_minicalc.py
 ```
 
-La suite verifica nueve casos:
+Resultado esperado: 9 pruebas exitosas.
 
-- Tres programas válidos.
-- Tres errores léxicos.
-- Dos errores sintácticos.
-- Una verificación de la posición exacta del EOF.
+**Pruebas unitarias del AFD:**
 
-El Lexer identifica la posición exacta de las letras
-mayúsculas no permitidas dentro de los identificadores.
+```bash
+python pruebas/test_afd.py
+```
 
-Resultado esperado: 9 pruebas exitosas (OK).
+Resultado esperado: 9 pruebas exitosas.
+
+**Ejecución de todas las pruebas:**
+
+```bash
+python -m unittest discover -s pruebas -v
+```
+
+Resultado esperado: 18 pruebas exitosas (OK).
+
+Las pruebas verifican:
+
+- Reconocimiento de programas válidos.
+- Detección de errores léxicos y sintácticos.
+- Posición exacta del EOF y caracteres inválidos.
+- Reconocimiento de identificadores y palabras reservadas.
+- Reconocimiento de números, operadores y delimitadores.
+- Estados de aceptación.
+- Comportamiento del estado sumidero.
+- Función de transición total del AFD.
 
 ## 10. Documentación técnica
 
@@ -224,6 +252,9 @@ La documentación del proyecto contempla:
 - Árboles de derivación.
 - Implementación del Lexer y Parser.
 - Manejo de errores y casos de prueba.
+- [Autómata Finito Determinista](AFD.md):
+  definición formal, conjunto de estados, alfabeto,
+  matriz de transiciones y diagrama del AFD unificado.
 
 El informe técnico y el video demostrativo se encuentran
 pendientes de incorporación al repositorio.

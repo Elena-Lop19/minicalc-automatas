@@ -1,4 +1,11 @@
 import sys
+from afd import (
+    ESTADO_INICIAL,
+    ESTADO_ERROR,
+    delta,
+    es_final,
+    obtener_token
+)
 
 
 class CompilerError(Exception):
@@ -44,78 +51,80 @@ class Lexer:
         return ch
 
     def tokenize(self):
-        single_chars = {
-            "=": "OP_ASSIGN",
-            "+": "OP_ADD",
-            "-": "OP_SUB",
-            "*": "OP_MUL",
-            "/": "OP_DIV",
-            "(": "PUNCT_LPAREN",
-            ")": "PUNCT_RPAREN",
-            ";": "PUNCT_SEMI",
-        }
+            while self.pos < len(self.source):
+                ch = self.current_char()
 
-        while self.pos < len(self.source):
-            ch = self.current_char()
+                # Ignorar espacios y saltos de línea
+                if ch in (" ", "\t", "\r", "\n"):
+                    self.advance()
+                    continue
 
-            if ch in (" ", "\t", "\r", "\n"):
-                self.advance()
-                continue
+                start_line = self.line
+                start_col = self.col
 
-            start_line = self.line
-            start_col = self.col
-
-            if "a" <= ch <= "z":
+                # Inicializar el AFD para cada lexema
+                estado = ESTADO_INICIAL
                 lexeme = ""
 
-                # Recorrer las letras del identificador
                 while self.current_char() is not None:
-                    current = self.current_char()
+                    ch = self.current_char()
 
-                    # Detectar mayúsculas en su posición exacta
-                    if "A" <= current <= "Z":
-                        raise CompilerError(
-                            self.line,
-                            self.col,
-                            f"caracter no permitido '{current}' (letra mayúscula)"
-                        )
+                    # Consultar la función de transición
+                    siguiente = delta(estado, ch)
 
-                    # Finalizar si el carácter no es una letra minúscula
-                    if not ("a" <= current <= "z"):
+                    if siguiente == ESTADO_ERROR:
+
+                        # Detectar mayúsculas en su posición exacta
+                        if "A" <= ch <= "Z":
+                            raise CompilerError(
+                                self.line,
+                                self.col,
+                                f"caracter no permitido '{ch}'"
+                            )
+
+                        # Evitar aceptar identificadores de varias letras
+                        if lexeme and lexeme[0].islower() and "a" <= ch <= "z":
+                            raise CompilerError(
+                                start_line,
+                                start_col,
+                                "identificador no válido"
+                            )
+
                         break
 
+                    # Avanzar al siguiente estado del AFD
+                    estado = siguiente
                     lexeme += self.advance()
 
-                if lexeme == "print":
-                    self.tokens.append(Token("KW_PRINT", lexeme, start_line, start_col))
-                elif len(lexeme) == 1 and "a" <= lexeme <= "z":
-                    self.tokens.append(Token("ID", lexeme, start_line, start_col))
-                else:
+                # Verificar caracteres no reconocidos
+                if not lexeme:
                     raise CompilerError(
                         start_line,
                         start_col,
-                        f"identificador no válido '{lexeme}' (solo se permite una letra minúscula o 'print')"
+                        f"caracter no permitido '{ch}'"
                     )
-                continue
 
-            if "0" <= ch <= "9":
-                lexeme = ""
-                while self.current_char() is not None and "0" <= self.current_char() <= "9":
-                    lexeme += self.advance()
-                self.tokens.append(Token("NUM", lexeme, start_line, start_col))
-                continue
+                # Verificar que el lexema termine en un estado final
+                if not es_final(estado):
+                    raise CompilerError(
+                        start_line,
+                        start_col,
+                        f"identificador no válido '{lexeme}'"
+                    )
 
-            if ch in single_chars:
-                self.advance()
-                self.tokens.append(Token(single_chars[ch], ch, start_line, start_col))
-                continue
+                # Obtener el token asociado al estado final
+                tipo = obtener_token(estado)
 
-            raise CompilerError(start_line, start_col, f"caracter no permitido '{ch}'")
+                self.tokens.append(
+                    Token(tipo, lexeme, start_line, start_col)
+                )
 
-        # Registrar la posición real del fin del archivo
-        self.tokens.append(Token("EOF", "", self.line, self.col))
-        
-        return self.tokens
+            # Registrar la posición real del fin del archivo
+            self.tokens.append(
+                Token("EOF", "", self.line, self.col)
+            )
+
+            return self.tokens
 
 
 class Parser:

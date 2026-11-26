@@ -95,11 +95,24 @@ Resultado esperado: error en línea 1, columna 2.
 
 5.9. Ejecución de pruebas automatizadas:
 
+Pruebas de integración del Lexer y Parser:
+
     python pruebas/test_minicalc.py
 
-Resultado esperado: 9 pruebas exitosas (OK).
-Incluye la verificación de la posición exacta del EOF
-y de las letras mayúsculas no permitidas.
+Resultado esperado: 9 pruebas exitosas.
+
+Pruebas unitarias del AFD:
+
+    python pruebas/test_afd.py
+
+Resultado esperado: 9 pruebas exitosas.
+
+Ejecución de todas las pruebas:
+
+    python -m unittest discover -s pruebas -v
+
+Resultado esperado: 18 pruebas exitosas (OK).
+
 No requiere instalar bibliotecas externas.
 
 6. CREACIÓN DE NUEVOS CASOS DE PRUEBA
@@ -140,5 +153,16 @@ análisis e informa el motivo, la línea y la columna correspondiente.
 --------------------------------------------------------------------------------
 Consultar el archivo Documentación/README.md para obtener información
 académica, técnica y detalles adicionales del proyecto.
+El archivo Documentación/AFD.md contiene:
+
+- Definición matemática del AFD.
+- Conjunto de 17 estados.
+- Alfabeto de 44 símbolos.
+- Conjunto de 12 estados de aceptación.
+- Matriz de transiciones.
+- Diagrama del AFD unificado.
+
+El archivo afd.py implementa la función de transición
+y los estados de aceptación utilizados por el Lexer.
 
 ================================================================================
