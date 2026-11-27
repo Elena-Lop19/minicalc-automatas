@@ -1,0 +1,5 @@
+a = 3;
+b = a * (2 + 4) - 7 / 1;
+c = ((a + b) * (a - b)) / 2;
+print c;
+print a + b * c;
